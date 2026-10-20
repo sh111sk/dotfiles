@@ -1,20 +1,12 @@
+-- JetBrains 公式の IntelliJ LSP クライアント (experimental)
+-- ビルドファイルからのインポートが起動時に始まるため、ft での lazy-load はしない
 return {
-  "AlexandrosAlexiou/kotlin.nvim",
-  ft = { "kotlin" },
-  dependencies = { "mason.nvim", "mason-lspconfig.nvim" },
-  config = function()
-    require("kotlin").setup {
-      -- Optional: Specify root markers for multi-module projects
-      root_markers = {
-        "gradlew",
-        ".git",
-        "mvnw",
-        "settings.gradle",
-      },
-      -- Optional: Specify additional JVM arguments
-      jvm_args = {
-        "-Xmx4g",
-      },
-    }
-  end,
+  "JetBrains/intellij-lsp.nvim",
+  opts = {
+    accept_eula = true,
+    filetypes = { "kotlin" },
+    jvm_args = { "-Xmx4g" },
+    -- 既存の colorscheme を維持する
+    colorscheme = false,
+  },
 }
