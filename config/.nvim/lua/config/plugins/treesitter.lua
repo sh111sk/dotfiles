@@ -40,6 +40,8 @@ return {
       -- ensure these language parsers are installed
       ensure_installed = {
         "json",
+        "terraform",
+        "hcl",
         "javascript",
         "typescript",
         "tsx",

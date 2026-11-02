@@ -42,6 +42,7 @@ return {
         "bashls", -- bash lsp
         "clangd", -- cpp lsp
         "jsonls", -- json lsp
+        "terraformls", -- terraform lsp
       },
     })
 
