@@ -1,1 +1,1 @@
-require("cmd2ctrl").new({ "WezTerm", "wezterm-gui" }) -- This send Ctrl instead of Cmd.
+require("cmd2ctrl").new({ "WezTerm", "wezterm-gui", "Rex" }) -- This send Ctrl instead of Cmd.

@@ -46,6 +46,7 @@ done
 
 # other dotfles
 ln -s ~/dotfiles/config/hammerspoon ~/.config/hammerspoon
+ln -s ~/dotfiles/config/rex ~/.config/rex
 ln -s ~/dotfiles/config/claude/settings.json ~/.claude/settings.json
 
 ## key repeating setting

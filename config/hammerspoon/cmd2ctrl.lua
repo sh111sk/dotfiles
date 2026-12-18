@@ -54,8 +54,9 @@ cmd2ctrl.new = function(appNames)
     end
   end)
 
+  TerminalFocusFilters = {}
   for _, value in ipairs(appNames) do
-    TerminalFocusFilter = windowFilter.new(value):subscribe({
+    TerminalFocusFilters[value] = windowFilter.new(value):subscribe({
       [windowFilter.windowFocused] = function() cmd2CtrlEventTapObj:start() end,
       [windowFilter.windowVisible] = function() cmd2CtrlEventTapObj:start() end,
       [windowFilter.windowUnhidden] = function() cmd2CtrlEventTapObj:start() end,
