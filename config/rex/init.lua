@@ -1,5 +1,10 @@
 -- Migrated from tmux, Herdr, WezTerm and iTerm2
 
+-- Theme: themes/kanagawa-wave (Ghostty theme 形式)
+-- 取り込み: コマンドパレット「Import Theme File」で ~/.config/rex/themes/kanagawa-wave を指定する。
+--   (Remote Control を有効にすれば: rex do client.theme.import path=$HOME/.config/rex/themes/kanagawa-wave)
+-- テーマの選択状態は Rex.app の設定側に保存され、init.lua では管理できない。
+
 -- tmux (prefix ctrl+w)
 rex.bind("ctrl+w>ctrl+w", "pane.send_key", { key = "ctrl+w" })
 rex.bind("ctrl+w>j", "pane.focus", { direction = "down" })
@@ -83,6 +88,7 @@ rex.bind("alt+shift+l", "pane.move.right")
 rex.bind("alt+shift+j", "pane.move.up")
 rex.bind("alt+shift+k", "pane.move.down")
 rex.bind("alt+shift+enter", "pane.float")
+rex.bind("ctrl+n", "session.new")
 
 -- iTerm2 (profile Keyboard Map, hex codes)
 rex.bind("ctrl+-", "pane.send_key", { key = "ctrl+shift+-" })
