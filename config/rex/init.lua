@@ -6,15 +6,16 @@
 -- テーマの選択状態は Rex.app の設定側に保存され、init.lua では管理できない。
 
 -- tmux (prefix ctrl+w)
-rex.bind("ctrl+w>ctrl+w", "pane.send_key", { key = "ctrl+w" })
-rex.bind("ctrl+w>j", "pane.focus", { direction = "down" })
-rex.bind("ctrl+w>k", "pane.focus", { direction = "up" })
-rex.bind("ctrl+w>l", "pane.focus", { direction = "right" })
-rex.bind("ctrl+w>shift+h", "pane.resize", { amount = 5, direction = "left" })
-rex.bind("ctrl+w>shift+j", "pane.resize", { amount = 5, direction = "down" })
-rex.bind("ctrl+w>shift+k", "pane.resize", { amount = 5, direction = "up" })
-rex.bind("ctrl+w>shift+l", "pane.resize", { amount = 5, direction = "right" })
-rex.bind("ctrl+w>ctrl+z", "pane.zoom")
+local PREFIX = "ctrl+w"
+
+rex.bind(PREFIX .. ">" .. PREFIX, "pane.send_key", { key = PREFIX })
+rex.bind(PREFIX .. ">j", "pane.focus", { direction = "down" })
+rex.bind(PREFIX .. ">k", "pane.focus", { direction = "up" })
+rex.bind(PREFIX .. ">l", "pane.focus", { direction = "right" })
+rex.bind(PREFIX .. ">shift+h", "pane.resize", { amount = 5, direction = "left" })
+rex.bind(PREFIX .. ">shift+j", "pane.resize", { amount = 5, direction = "down" })
+rex.bind(PREFIX .. ">shift+l", "pane.resize", { amount = 5, direction = "right" })
+rex.bind(PREFIX .. ">ctrl+z", "pane.zoom")
 
 -- tmux bind -r. ctrl+w>r went to WezTerm's reload, so no key enters this mode now.
 rex.mode("repeat", { exclusive = true })
@@ -28,15 +29,15 @@ rex.bind("repeat/ctrl+z", "pane.zoom")
 
 -- Herdr (旧 prefix ctrl+q) は ctrl+w に統合。
 -- ペイン移動 h/j/k/l と タブ移動 n/p は上記・下記の既存バインドで代替。
-rex.bind("ctrl+w>shift+n", "session.next")
-rex.bind("ctrl+w>shift+p", "session.previous")
+rex.bind("ctrl+shift+down", "session.next")
+rex.bind("ctrl+shift+up", "session.previous")
 
 -- WezTerm (leader ctrl+w)
-rex.bind("ctrl+w>-", "pane.split", { direction = "down" })
-rex.bind("ctrl+w>\\", "pane.split", { direction = "right" })
-rex.bind("ctrl+w>r", "client.config.reload")
-rex.bind("ctrl+w>w", "client.tab.close")
-rex.bind("ctrl+w>z", "pane.zoom")
+rex.bind(PREFIX .. ">-", "pane.split", { direction = "down" })
+rex.bind(PREFIX .. ">\\", "pane.split", { direction = "right" })
+rex.bind(PREFIX .. ">r", "client.config.reload")
+rex.bind(PREFIX .. ">w", "client.tab.close")
+rex.bind(PREFIX .. ">z", "pane.zoom")
 
 rex.bind("ctrl+shift+\\", "client.font.reset")
 rex.bind("ctrl+shift+=", "client.font.increase")
@@ -58,7 +59,8 @@ rex.bind("ctrl+pagedown", "client.tab.next")
 rex.bind("ctrl+shift+pageup", "client.tab.move", { direction = "backward" })
 rex.bind("ctrl+shift+pagedown", "client.tab.move", { direction = "forward" })
 
-rex.bind("ctrl+shift+n", "client.window.new")
+rex.bind("ctrl+alt+shift+n", "client.window.new")
+rex.bind("ctrl+shift+n", "session.new.on_host")
 rex.bind("ctrl+shift+p", "client.palette.toggle")
 rex.bind("ctrl+shift+f", "client.find.open")
 rex.bind("shift+pageup", "client.scroll.pages", { count = -1 })
@@ -72,14 +74,14 @@ rex.bind("ctrl+shift+v", "pane.paste")
 rex.bind("ctrl+shift+a", "pane.select_all")
 rex.bind("ctrl+shift+w", "client.tab.close")
 
-rex.bind("ctrl+w>c", "client.tab.new")
-rex.bind("ctrl+w>n", "client.tab.next")
-rex.bind("ctrl+w>p", "client.tab.previous")
-rex.bind("ctrl+w>s", "session.switch")
-rex.bind("ctrl+w>,", "client.settings")
-rex.bind("ctrl+w>h", "pane.focus", { direction = "left" })
-rex.bind("ctrl+w>[", "pane.focus_previous")
-rex.bind("ctrl+w>]", "pane.focus_next")
+rex.bind(PREFIX .. ">c", "client.tab.new")
+rex.bind(PREFIX .. ">n", "client.tab.next")
+rex.bind(PREFIX .. ">p", "client.tab.previous")
+rex.bind(PREFIX .. ">shift+k", "session.switch")
+rex.bind(PREFIX .. ">,", "client.settings")
+rex.bind(PREFIX .. ">h", "pane.focus", { direction = "left" })
+rex.bind(PREFIX .. ">[", "pane.focus_previous")
+rex.bind(PREFIX .. ">]", "pane.focus_next")
 
 -- Rex の設定 UI で変更していたもの (shortcuts.json から移植)
 -- 標準の alt+shift+cmd+矢印 / alt+cmd+enter / cmd+f は、cmd2ctrl で Cmd が Ctrl に変わるため届かない。
