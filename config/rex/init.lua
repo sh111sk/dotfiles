@@ -82,8 +82,7 @@ rex.bind(PREFIX .. ">.", "client.sidebar.activity.by_priority")
 rex.bind(PREFIX .. ">o", "client.sidebar.activity.by_session")
 rex.bind(PREFIX .. ">,", "client.settings")
 rex.bind(PREFIX .. ">h", "pane.focus", { direction = "left" })
-rex.bind(PREFIX .. ">[", "pane.focus_previous")
-rex.bind(PREFIX .. ">]", "pane.focus_next")
+rex.bind(PREFIX .. ">[", "pane.copy_mode.enter")
 
 -- Rex の設定 UI で変更していたもの (shortcuts.json から移植)
 -- 標準の alt+shift+cmd+矢印 / alt+cmd+enter / cmd+f は、cmd2ctrl で Cmd が Ctrl に変わるため届かない。
